@@ -1,11 +1,12 @@
-import { Button } from "@/components/ui/button";
+import { caller } from "@/trpc/server";
+import { Client } from "./client";
 
-const Page = () => {
+const Page = async () => {
+  const users = await caller.getUsers();
+
   return (
     <div className="min-h-screen min-w-screen flex items-center justify-center">
-      <Button>
-        Click Me
-      </Button>
+      <Client users={users} />
     </div>
   );
 }
