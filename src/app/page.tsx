@@ -1,12 +1,19 @@
-import { caller } from "@/trpc/server";
-import { Client } from "./client";
+"use client";
 
-const Page = async () => {
-  const users = await caller.getUsers();
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
+
+const Page = () => {
+  const {data} = authClient.useSession()
 
   return (
     <div className="min-h-screen min-w-screen flex items-center justify-center">
-      <Client users={users} />
+      {JSON.stringify(data)}
+      {data && (
+        <Button onClick={() => authClient.signOut()}>
+          Logout
+        </Button>
+      )}
     </div>
   );
 }
