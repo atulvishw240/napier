@@ -119,6 +119,7 @@ export function LoginForm() {
                     <FieldLabel htmlFor="password">Password</FieldLabel>
                     <Input
                       {...field}
+                      type="password"
                       id="password"
                       aria-invalid={fieldState.invalid}
                       placeholder="*********"
