@@ -1,3 +1,4 @@
+import { inngest } from '@/inngest/client';
 import { baseProcedure, createTRPCRouter, protectedProcedure } from '../init';
 import { prisma } from '@/lib/prisma';
 
@@ -6,20 +7,14 @@ export const appRouter = createTRPCRouter({
     return prisma.workflow.findMany();
   }),
   createWorkflow: protectedProcedure.mutation(async () => {
-    // Fetch the video
-    await new Promise((resolve) => setTimeout(resolve, 5_000));
-
-    // Transcribe the video
-    await new Promise((resolve) => setTimeout(resolve, 5_000));
-
-    // Send the transcription to OpenAI
-    await new Promise((resolve) => setTimeout(resolve, 5_000));
-
-    return prisma.workflow.create({
+    await inngest.send({
+      name: "app/task.created",
       data: {
-        name: "test-workflow"
-      },
-    });
+        id: "task_001"
+      }
+    })
+
+    return { success: true, message: "Job queued"};
   }),
 });
 
