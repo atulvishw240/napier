@@ -1,6 +1,6 @@
 allowBuilds:
   '@prisma/engines': false
   prisma: false
-  protobufjs: set this to true or false
+  protobufjs: true
   sharp: false
   unrs-resolver: false
