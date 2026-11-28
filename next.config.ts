@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
       }
     ];
   },
+
+  // Turn off the nextjs indicator
+  devIndicators: false,
   /* config options here */
   turbopack: {
     rules: {
