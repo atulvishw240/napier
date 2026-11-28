@@ -1,7 +1,17 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+// https://localhost:3000/workflows
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/workflows",
+        permanent: false,
+      }
+    ];
+  },
   /* config options here */
   turbopack: {
     rules: {
