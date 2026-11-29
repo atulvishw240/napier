@@ -1,7 +1,7 @@
 "use client";
 
 import { EntityContainer, EntityHeader } from "@/components/entity-components";
-import { useSuspenseWorkflows } from "../hooks/use-workflows"
+import { useCreateWorkflow, useSuspenseWorkflows } from "../hooks/use-workflows"
 
 export const WorkFlowsList = () => {
   const workflows = useSuspenseWorkflows();
@@ -16,15 +16,25 @@ export const WorkFlowsList = () => {
 };
 
 export const WorkflowsHeader = ({ disabled }: { disabled?: boolean }) => {
+  const createWorkflow = useCreateWorkflow();
+
+  const handleCreate = () => {
+    createWorkflow.mutate(undefined, {
+      onError: (error) => {
+        console.error(error);
+      },
+    });
+  }
+
   return (
     <>
       <EntityHeader 
         title="Workflows"
         description="Create and manange your workflows"
-        onNew={() => {}}
+        onNew={handleCreate}
         newButtonLabel="New workflow"
         disabled={disabled}
-        isCreating={false}
+        isCreating={createWorkflow.isPending}
       />
     </>
   )
