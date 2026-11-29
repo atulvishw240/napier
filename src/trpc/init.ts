@@ -1,4 +1,6 @@
 import { auth } from '@/lib/auth';
+import polarClient from '@/lib/polar';
+import { getExternalCustomers, getStateExternalCustomers } from '@polar-sh/sdk/2026-10/services/customers';
 import { initTRPC, TRPCError } from '@trpc/server';
 import { headers } from 'next/headers';
 import { cache } from 'react';
@@ -39,3 +41,23 @@ export const protectedProcedure = baseProcedure.use(async ({ctx, next}) => {
   
   return next({ ctx: { ...ctx, auth: session }});
 })
+export const premiumProcedure = protectedProcedure.use(
+  async ({ ctx, next }) => {
+    const customer = await getExternalCustomers(polarClient)(ctx.auth.user.id);
+    const customerState = await getStateExternalCustomers(polarClient)(
+      ctx.auth.user.id
+    );
+
+    if (
+      !customerState.active_subscriptions || customerState.active_subscriptions.length === 0
+    ) 
+    {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Active subscription required",
+      });
+    }
+
+    return next({ ctx: { ...ctx, customer } });
+  }
+);
