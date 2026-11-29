@@ -28,7 +28,7 @@ export const auth = betterAuth({
                             slug: "pro" // Custom slug used in the checkout URL, e.g. /checkout/pro
                         } 
                     ], 
-                    successUrl: "/success?checkout_id={CHECKOUT_ID}", 
+                    successUrl: "/", 
                     authenticatedUsersOnly: true
                 }), 
                 portal(),
