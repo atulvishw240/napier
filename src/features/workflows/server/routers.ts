@@ -83,6 +83,7 @@ export const workflowsRouter = createTRPCRouter({
         page,
         pageSize, 
         totalCount,
+        totalPages,
         hasNextPage,
         hasPreviousPage,
       };
