@@ -1,6 +1,6 @@
 "use client";
 
-import { EntityContainer, EntityHeader, EntityPagination, EntitySearch } from "@/components/entity-components";
+import { EmptyView, EntityContainer, EntityHeader, EntityPagination, EntitySearch, ErrorView, LoadingView } from "@/components/entity-components";
 import { useCreateWorkflow, useSuspenseWorkflows } from "../hooks/use-workflows"
 import { useUpgradeModal } from "@/hooks/use-upgrade-modal";
 import { useRouter } from "next/navigation";
@@ -91,3 +91,12 @@ export const WorkflowsContainer = ({ children }: { children: React.ReactNode}) =
     </EntityContainer>
   )
 }
+
+export const WorkflowsLoading = () => {
+  return <LoadingView message="Loading workflows..." />;
+}
+
+export const WorkflowsError = () => {
+  return <ErrorView message="Error loading workflows" />;
+}
+
