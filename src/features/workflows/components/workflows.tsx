@@ -26,6 +26,12 @@ export const WorkflowsSearch = () => {
 export const WorkFlowsList = () => {
   const workflows = useSuspenseWorkflows();
 
+  if (workflows.data.items.length === 0) {
+    return (
+      <WorkflowsEmpty />
+    );
+  }
+
   return (
     <div className="flex-1 flex justify-center items-center">
       <p>
@@ -100,3 +106,25 @@ export const WorkflowsError = () => {
   return <ErrorView message="Error loading workflows" />;
 }
 
+export const WorkflowsEmpty = () => {
+  const createWorkflow = useCreateWorkflow();
+  const { handleError, modal } = useUpgradeModal();
+
+  const handleCreate = () => {
+    createWorkflow.mutate(undefined, {
+      onError: (error) => {
+        handleError(error);
+      }
+    })
+  }
+  return (
+    <>
+      {modal}
+      <EmptyView
+        onNew={handleCreate}
+        message="You haven't created any workflows yet, Get started by
+        creating your first workflow"
+      />
+    </>
+  );
+}
