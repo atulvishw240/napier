@@ -102,6 +102,7 @@ export const WorkflowsError = () => {
 }
 
 export const WorkflowsEmpty = () => {
+  const router = useRouter();
   const createWorkflow = useCreateWorkflow();
   const { handleError, modal } = useUpgradeModal();
 
@@ -109,6 +110,9 @@ export const WorkflowsEmpty = () => {
     createWorkflow.mutate(undefined, {
       onError: (error) => {
         handleError(error);
+      },
+      onSuccess: (data) => {
+        router.push(`/workflows/${data.id}`);
       }
     })
   }
