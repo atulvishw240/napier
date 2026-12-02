@@ -2,12 +2,13 @@ import { PAGINATION } from "@/config/constants";
 import { prisma } from "@/lib/prisma"
 import { createTRPCRouter, premiumProcedure, protectedProcedure } from "@/trpc/init"
 import z from "zod";
+import { generateSlug } from "random-word-slugs";
 
 export const workflowsRouter = createTRPCRouter({
   create: premiumProcedure.mutation(({ ctx }) => {
     return prisma.workflow.create({
       data: {
-        name: "TODO",
+        name: generateSlug(),
         userId: ctx.auth.user.id,
       },
     });
