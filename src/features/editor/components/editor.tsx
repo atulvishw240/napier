@@ -5,6 +5,7 @@ import {
   Background,
   Controls,
   MiniMap,
+  Panel,
   ReactFlow,
   addEdge,
   type Connection,
@@ -18,6 +19,7 @@ import { useSuspenseWorkflow } from "@/features/workflows/hooks/use-workflows";
 
 import '@xyflow/react/style.css';
 import { nodeComponents } from "@/config/node-components";
+import { AddNodeButton } from "./add-node-button";
 
 
 export const EditorLoading = () => {
@@ -68,6 +70,9 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         <Background />
         <Controls />
         <MiniMap />
+        <Panel position="top-right">
+          <AddNodeButton />
+        </Panel>
       </ReactFlow>
     </div>
   );
