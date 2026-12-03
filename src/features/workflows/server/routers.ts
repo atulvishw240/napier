@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma"
 import { createTRPCRouter, premiumProcedure, protectedProcedure } from "@/trpc/init"
 import z from "zod";
 import { generateSlug } from "random-word-slugs";
+import { NodeType } from "../../../../generated/prisma/enums";
 
 export const workflowsRouter = createTRPCRouter({
   create: premiumProcedure.mutation(({ ctx }) => {
@@ -10,6 +11,13 @@ export const workflowsRouter = createTRPCRouter({
       data: {
         name: generateSlug(),
         userId: ctx.auth.user.id,
+        nodes: {
+          create: {
+            type: NodeType.INITIAL,
+            position: { x: 0, y: 0 },
+            name: NodeType.INITIAL,
+          },
+        },
       },
     });
   }),
