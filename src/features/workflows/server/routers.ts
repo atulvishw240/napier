@@ -94,7 +94,7 @@ export const workflowsRouter = createTRPCRouter({
         // Update workflow's updateAt timestamp
         await tx.workflow.update({
           where: { id },
-          data: { upadtedAt: new Date() },
+          data: { updatedAt: new Date() },
         });
 
         return workflow;
