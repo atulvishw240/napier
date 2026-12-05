@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-interface ManualTriggerDialogProps {
+interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
@@ -16,7 +16,7 @@ interface ManualTriggerDialogProps {
 export const ManualTriggerDialog = ({
   open,
   onOpenChange,
-}: ManualTriggerDialogProps) => {
+}: Props) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
