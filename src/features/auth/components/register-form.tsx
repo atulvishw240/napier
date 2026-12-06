@@ -102,8 +102,8 @@ export function RegisterForm() {
                   className="w-full"
                   disabled={isPending}
                 >
-                <Image alt="Github" src="/logos/github.svg" width={20} height={20} />
-                  Continue with Github
+                  <Image alt="Github" src="/logos/github.svg" width={20} height={20} />
+                    Continue with Github
                 </Button>
                 <Button
                   type="button"
@@ -111,8 +111,8 @@ export function RegisterForm() {
                   className="w-full"
                   disabled={isPending}
                 >
-                <Image alt="Google" src="/logos/google.svg" width={20} height={20} />
-                  Continue with Google
+                  <Image alt="Google" src="/logos/google.svg" width={20} height={20} />
+                    Continue with Google
                 </Button>
               </Field>
               <FieldGroup className="grid">
