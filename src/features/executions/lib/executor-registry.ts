@@ -1,10 +1,11 @@
+import { manualTriggerExecutor } from "@/features/triggers/components/manual-trigger/executor";
 import { NodeType } from "../../../../generated/prisma/enums";
 import { NodeExecutor } from "../types";
 
 export const executorRegistry: Record<NodeType, NodeExecutor> = {
-  [NodeType.MANUAL_TRIGGER]: () => {},
-  [NodeType.INITIAL]: () => {},
-  [NodeType.HTTP_REQUEST]: () => {},
+  [NodeType.MANUAL_TRIGGER]: manualTriggerExecutor,
+  [NodeType.INITIAL]: manualTriggerExecutor,
+  [NodeType.HTTP_REQUEST]: manualTriggerExecutor,
 };
 
 export const getExecutor = (type: NodeType): NodeExecutor => {
