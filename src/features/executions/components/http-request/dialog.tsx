@@ -38,7 +38,7 @@ const formSchema = z.object({
     .optional()
 })
 
-export type FormType = z.infer<typeof formSchema>;
+export type HttpRequestFormValues = z.infer<typeof formSchema>;
 
 interface Props {
   open: boolean;
