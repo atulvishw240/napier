@@ -3,8 +3,9 @@ import { NonRetriableError } from "inngest";
 import ky, { type Options as KyOptions } from "ky";
 
 type HttpRequestData = {
-  endpoint?: string;
-  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  variableName: string;
+  endpoint: string;
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: string;
 }
 
@@ -19,10 +20,17 @@ async ({
     throw new NonRetriableError("HTTP Request node: No endpoint configured");
   }
 
-  const endpoint = data.endpoint;
+  if (!data.variableName) {
+    throw new NonRetriableError("Variable name not configured");
+  }
+
+  if (!data.method) {
+    throw new NonRetriableError("Method not configured");
+  }
 
   const result = await step.run("http-request", async() => {
-    const method = data.method || "GET";
+    const endpoint = data.endpoint;
+    const method = data.method;
 
     const options: KyOptions = { method };
 
@@ -39,15 +47,19 @@ async ({
       ? await response.json()
       : await response.text();
 
-    return {
-      ...context,
+    const responsePayload = {
       httpResponse: {
         status: response.status,
         statusText: response.statusText,
         data: responseData,
-      }
+      },
+    };
+
+    return {
+      ...context,
+      [data.variableName]: responsePayload,
     }
-  })
+  });
 
   return result;
 };
