@@ -11,13 +11,16 @@ export interface NodeExecutorParams<TData = Record<string, unknown>> {
   nodeId: string;
   context: WorkflowContext;
   step: StepTools;
-  publish: (data: {
-    nodeId: string;
-    status: NodeStatus;
-  }) => Promise<void>;
+  publish?: NodePublisher;
 }
 
 export type NodeExecutor<TData = Record<string, unknown>> = (
   params: NodeExecutorParams<TData>,
 ) => Promise<WorkflowContext>;
 
+export type NodePublisher<TPayload = any> = (data: TPayload,) => Promise<void>;
+
+export type PublisherFactory = (
+  step: StepTools,
+  nodeId: string,
+) => NodePublisher;

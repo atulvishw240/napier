@@ -26,6 +26,10 @@ async ({
   publish,
 }) => {
 
+  if (!publish) {
+    throw new Error("Publisher not configured for this node");
+  }
+  
   await publish({
     nodeId,
     status: "loading",

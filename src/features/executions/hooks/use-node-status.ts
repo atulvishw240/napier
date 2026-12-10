@@ -7,20 +7,27 @@ import {
 import { useEffect, useState } from "react";
 import { httpRequestChannel } from "@/inngest/channels/http-request";
 import type { NodeStatus } from "@/components/react-flow/node-status-indicator";
+import { manualTriggerChannel } from "@/inngest/channels/manual-trigger";
+
+type NodeStatusChannel =
+  | typeof httpRequestChannel
+  | typeof manualTriggerChannel
 
 interface UseNodeStatusOptions {
   nodeId: string;
+  channel: NodeStatusChannel;
   refreshToken: () => Promise<ClientSubscriptionToken>;
 }
 
 export function useNodeStatus({
   nodeId,
+  channel,
   refreshToken,
 }: UseNodeStatusOptions) {
   const [status, setStatus] = useState<NodeStatus>("initial");
 
   const { messages } = useRealtime({
-    channel: httpRequestChannel,
+    channel: channel,
     topics: ["status"],
     token: refreshToken,
     enabled: true,
