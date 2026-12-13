@@ -8,10 +8,12 @@ import { useEffect, useState } from "react";
 import { httpRequestChannel } from "@/inngest/channels/http-request";
 import type { NodeStatus } from "@/components/react-flow/node-status-indicator";
 import { manualTriggerChannel } from "@/inngest/channels/manual-trigger";
+import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger";
 
 type NodeStatusChannel =
   | typeof httpRequestChannel
   | typeof manualTriggerChannel
+  | typeof googleFormTriggerChannel
 
 interface UseNodeStatusOptions {
   nodeId: string;
