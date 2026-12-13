@@ -5,6 +5,7 @@ import { StepTools } from "../types";
 
 import { httpRequestChannel } from "@/inngest/channels/http-request";
 import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger";
+import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
 
 // Import other node channels here as you create them.
 const publishers: Partial<Record<NodeType, PublisherFactory>> = {
@@ -31,6 +32,15 @@ const publishers: Partial<Record<NodeType, PublisherFactory>> = {
     await step.realtime.publish(
       `google-form-trigger-${nodeId}-${data.status}`,
       googleFormTriggerChannel.status,
+      data,
+    );
+  },
+
+  // Stripe trigger node
+  [NodeType.STRIPE_TRIGGER]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `stripe-trigger-${nodeId}-${data.status}`,
+      stripeTriggerChannel.status,
       data,
     );
   },
