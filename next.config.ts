@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 // https://localhost:3000/workflows
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["winter-crafty-librarian.ngrok-free.dev"],
   async redirects() {
     return [
       {

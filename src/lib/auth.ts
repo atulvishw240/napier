@@ -7,6 +7,7 @@ import polarClient from "./polar";
 
 export const auth = betterAuth({
   // Better Auth Config
+  trustedOrigins: ["https://winter-crafty-librarian.ngrok-free.dev"],
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
