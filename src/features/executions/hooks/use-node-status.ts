@@ -49,6 +49,5 @@ export function useNodeStatus({
     }
   }, [messages.all, nodeId]);
 
-  console.log("Error code: ", status);
   return status;
 }

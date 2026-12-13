@@ -15,8 +15,6 @@ export const GoogleFormTrigger = memo((props: NodeProps) => {
     refreshToken: fetchGoogleFormTriggerRealtimeToken,
   });
 
-  console.log("Manual trigger node status: ", nodeStatus);
-
   const handleOpenSettings = () => setDialogOpen(true);
 
   return (
