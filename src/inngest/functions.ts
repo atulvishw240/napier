@@ -5,11 +5,15 @@ import { prisma } from "@/lib/prisma";
 import { topologicalSort } from "./utils";
 import { NodeType } from "../../generated/prisma/enums";
 import { getExecutor } from "@/features/executions/lib/executor-registry";
+import { getPublisher } from "@/features/executions/lib/publisher-registry";
 
 export const executeWorkflow = inngest.createFunction(
   { 
-    id: "execute-workflow", 
-    triggers: { event: "workflows/execute.workflow" } 
+    id: "execute-workflow",
+    retries: 0, // TODO: change for production
+    triggers: { 
+      event: "workflows/execute.workflow"
+    } 
   },
   async ({ event, step }) => {
     const workflowId = event.data.workflowId;
@@ -36,11 +40,19 @@ export const executeWorkflow = inngest.createFunction(
     // Execute each node
     for (const node of sortedNodes) {
       const executor = getExecutor(node.type as NodeType);
+
+      const publish = getPublisher(
+        node.type as NodeType,
+        step,
+        node.id,
+      );
+
       context = await executor({
         data: node.data as Record<string, unknown>,
         nodeId: node.id,
         context,
         step,
+        publish,
       });
     }
 

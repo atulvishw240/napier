@@ -1,0 +1,37 @@
+import { manualTriggerChannel } from "@/inngest/channels/manual-trigger";
+import { NodeType } from "../../../../generated/prisma/enums";
+import type { PublisherFactory } from "../types";
+import { StepTools } from "../types";
+
+import { httpRequestChannel } from "@/inngest/channels/http-request";
+
+// Import other node channels here as you create them.
+const publishers: Partial<Record<NodeType, PublisherFactory>> = {
+  // Http node
+  [NodeType.HTTP_REQUEST]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `http-request-${nodeId}-${data.status}`,
+      httpRequestChannel.status,
+      data,
+    );
+  },
+
+  // Manual trigger node
+  [NodeType.MANUAL_TRIGGER]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `manual-trigger-${nodeId}-${data.status}`,
+      manualTriggerChannel.status,
+      data,
+    );
+  },
+};
+
+export function getPublisher(type: NodeType, step: StepTools, nodeId: string) {
+  const factory = publishers[type];
+
+  if (!factory) {
+    return undefined;
+  }
+
+  return factory(step, nodeId);
+}
