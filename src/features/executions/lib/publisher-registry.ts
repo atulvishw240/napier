@@ -6,6 +6,7 @@ import { StepTools } from "../types";
 import { httpRequestChannel } from "@/inngest/channels/http-request";
 import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger";
 import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
+import { geminiChannel } from "@/inngest/channels/gemini";
 
 // Import other node channels here as you create them.
 const publishers: Partial<Record<NodeType, PublisherFactory>> = {
@@ -14,6 +15,15 @@ const publishers: Partial<Record<NodeType, PublisherFactory>> = {
     await step.realtime.publish(
       `http-request-${nodeId}-${data.status}`,
       httpRequestChannel.status,
+      data,
+    );
+  },
+
+  // Gemin node
+  [NodeType.GEMINI]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `gemini-${nodeId}-${data.status}`,
+      geminiChannel.status,
       data,
     );
   },
