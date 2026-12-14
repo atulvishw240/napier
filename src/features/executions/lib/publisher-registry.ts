@@ -8,6 +8,7 @@ import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger
 import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
 import { geminiChannel } from "@/inngest/channels/gemini";
 import { openaiChannel } from "@/inngest/channels/openai";
+import { anthropicChannel } from "@/inngest/channels/anthropic";
 
 // Import other node channels here as you create them.
 const publishers: Partial<Record<NodeType, PublisherFactory>> = {
@@ -34,6 +35,15 @@ const publishers: Partial<Record<NodeType, PublisherFactory>> = {
     await step.realtime.publish(
       `openai-${nodeId}-${data.status}`,
       openaiChannel.status,
+      data,
+    );
+  },
+
+  // Openai node
+  [NodeType.ANTHROPIC]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `anthropic-${nodeId}-${data.status}`,
+      anthropicChannel.status,
       data,
     );
   },

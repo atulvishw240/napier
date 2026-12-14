@@ -12,6 +12,7 @@ import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger
 import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
 import { geminiChannel } from "@/inngest/channels/gemini";
 import { openaiChannel } from "@/inngest/channels/openai";
+import { anthropicChannel } from "@/inngest/channels/anthropic";
 
 type NodeStatusChannel =
   | typeof httpRequestChannel
@@ -20,6 +21,7 @@ type NodeStatusChannel =
   | typeof stripeTriggerChannel
   | typeof geminiChannel
   | typeof openaiChannel
+  | typeof anthropicChannel
 
 interface UseNodeStatusOptions {
   nodeId: string;
