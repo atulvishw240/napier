@@ -7,6 +7,7 @@ import { httpRequestChannel } from "@/inngest/channels/http-request";
 import { googleFormTriggerChannel } from "@/inngest/channels/google-form-trigger";
 import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
 import { geminiChannel } from "@/inngest/channels/gemini";
+import { openaiChannel } from "@/inngest/channels/openai";
 
 // Import other node channels here as you create them.
 const publishers: Partial<Record<NodeType, PublisherFactory>> = {
@@ -19,11 +20,20 @@ const publishers: Partial<Record<NodeType, PublisherFactory>> = {
     );
   },
 
-  // Gemin node
+  // Gemini node
   [NodeType.GEMINI]: (step, nodeId) => async (data) => {
     await step.realtime.publish(
       `gemini-${nodeId}-${data.status}`,
       geminiChannel.status,
+      data,
+    );
+  },
+
+  // Openai node
+  [NodeType.OPENAI]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `openai-${nodeId}-${data.status}`,
+      openaiChannel.status,
       data,
     );
   },
