@@ -1,3 +1,4 @@
+import { CredentialsContainer, CredentialsError, CredentialsList, CredentialsLoading } from "@/features/credentials/components/credentials";
 import { credentialsParamsLoader } from "@/features/credentials/server/params-loader";
 import { prefetchCredentials } from "@/features/credentials/server/prefetch";
 import { requireAuth } from "@/lib/auth-utils";
@@ -17,13 +18,15 @@ const Page = async ({ searchParams }: Props) => {
   prefetchCredentials(params);
 
   return (
-    <HydrateClient>
-      <ErrorBoundary fallback={<p>Error</p>}>
-        <Suspense fallback={<p>Loading...</p>}>
-          <p>TODO: Credentials list</p>  
-        </Suspense>
-      </ErrorBoundary>
+    <CredentialsContainer>
+      <HydrateClient>
+        <ErrorBoundary fallback={<CredentialsError />}>
+          <Suspense fallback={<CredentialsLoading />}>
+            <CredentialsList />  
+          </Suspense>
+        </ErrorBoundary>
     </HydrateClient>
+    </CredentialsContainer>
   )
 };
 

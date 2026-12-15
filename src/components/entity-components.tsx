@@ -70,6 +70,7 @@ export const EntityHeader = ({
       )}
       {newButtonHref && !onNew && (
         <Button 
+          nativeButton={false}
           size="sm"
           render=
           {

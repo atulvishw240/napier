@@ -10,6 +10,7 @@ import { openaiChannel } from "@/inngest/channels/openai";
 
 type OpenAINodeData = {
   variableName?: string;
+  credentialId?: string;
   systemPrompt?: string;
   userPrompt?: string;
 }
