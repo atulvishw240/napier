@@ -13,6 +13,7 @@ import { stripeTriggerChannel } from "@/inngest/channels/stripe-trigger";
 import { geminiChannel } from "@/inngest/channels/gemini";
 import { openaiChannel } from "@/inngest/channels/openai";
 import { anthropicChannel } from "@/inngest/channels/anthropic";
+import { discordChannel } from "@/inngest/channels/discord";
 
 type NodeStatusChannel =
   | typeof httpRequestChannel
@@ -22,6 +23,7 @@ type NodeStatusChannel =
   | typeof geminiChannel
   | typeof openaiChannel
   | typeof anthropicChannel
+  | typeof discordChannel
 
 interface UseNodeStatusOptions {
   nodeId: string;

@@ -73,6 +73,12 @@ const executioNodes: NodeTypeOption[] = [
     description: "Use Anthropic to generate text",
     icon: "/logos/anthropic.svg",
   },
+  {
+    type: NodeType.DISCORD,
+    label: "Discord",
+    description: "Send a message to Discord",
+    icon: "/logos/discord.svg",
+  },
 ];
 
 interface NodeSelectorProps {
