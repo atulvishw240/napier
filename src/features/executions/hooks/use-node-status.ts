@@ -14,6 +14,7 @@ import { geminiChannel } from "@/inngest/channels/gemini";
 import { openaiChannel } from "@/inngest/channels/openai";
 import { anthropicChannel } from "@/inngest/channels/anthropic";
 import { discordChannel } from "@/inngest/channels/discord";
+import { slackChannel } from "@/inngest/channels/slack";
 
 type NodeStatusChannel =
   | typeof httpRequestChannel
@@ -24,6 +25,7 @@ type NodeStatusChannel =
   | typeof openaiChannel
   | typeof anthropicChannel
   | typeof discordChannel
+  | typeof slackChannel
 
 interface UseNodeStatusOptions {
   nodeId: string;

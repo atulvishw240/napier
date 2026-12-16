@@ -62,7 +62,7 @@ async ({
         throw new NonRetriableError("Discord node: Webhook URL is required");
       }
 
-      await ky.post(data.webhookUrl!, {
+      await ky.post(data.webhookUrl, {
         json: {
           content: content.slice(0, 2000),
           username,

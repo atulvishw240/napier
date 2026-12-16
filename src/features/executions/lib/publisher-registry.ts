@@ -10,6 +10,7 @@ import { geminiChannel } from "@/inngest/channels/gemini";
 import { openaiChannel } from "@/inngest/channels/openai";
 import { anthropicChannel } from "@/inngest/channels/anthropic";
 import { discordChannel } from "@/inngest/channels/discord";
+import { slackChannel } from "@/inngest/channels/slack";
 
 // Import other node channels here as you create them.
 const publishers: Partial<Record<NodeType, PublisherFactory>> = {
@@ -49,11 +50,20 @@ const publishers: Partial<Record<NodeType, PublisherFactory>> = {
     );
   },
 
-  // Openai node
+  // Discord node
   [NodeType.DISCORD]: (step, nodeId) => async (data) => {
     await step.realtime.publish(
       `discord-${nodeId}-${data.status}`,
       discordChannel.status,
+      data,
+    );
+  },
+
+  // Slack Node
+  [NodeType.SLACK]: (step, nodeId) => async (data) => {
+    await step.realtime.publish(
+      `slack-${nodeId}-${data.status}`,
+      slackChannel.status,
       data,
     );
   },
