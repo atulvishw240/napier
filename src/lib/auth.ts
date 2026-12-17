@@ -15,25 +15,34 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: true,
   },
-  
+  socialProviders: {
+    github: {
+      clientId: process.env.GITHUB_CLIENT_ID as string,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
+    },
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+    },
+  },  
   // Polar config
   plugins: [
-        polar({ 
-            client: polarClient, 
-            createCustomerOnSignUp: true, 
-            use: [ 
-                checkout({ 
-                    products: [ 
-                        { 
-                            productId: "c7c65236-4022-4235-853c-6d6556e5db9b", // ID of Product from Polar Dashboard
-                            slug: "pro" // Custom slug used in the checkout URL, e.g. /checkout/pro
-                        } 
-                    ], 
-                    successUrl: "/", 
-                    authenticatedUsersOnly: true
-                }), 
-                portal(),
-            ], 
-        }) 
-    ]
+    polar({ 
+      client: polarClient, 
+      createCustomerOnSignUp: true, 
+      use: [ 
+        checkout({ 
+          products: [ 
+            { 
+              productId: "c7c65236-4022-4235-853c-6d6556e5db9b", // ID of Product from Polar Dashboard
+              slug: "pro" // Custom slug used in the checkout URL, e.g. /checkout/pro
+            } 
+          ], 
+          successUrl: "/", 
+          authenticatedUsersOnly: true
+        }), 
+        portal(),
+      ], 
+    }) 
+  ]
 });

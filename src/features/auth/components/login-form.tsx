@@ -54,6 +54,32 @@ export function LoginForm() {
     }
   });
 
+  const signInGithub = async () => {
+    await authClient.signIn.social({
+      provider: "github",
+    }, {
+      onSuccess: () => {
+        router.push("/");
+      },
+      onError: () => {
+        toast.error("Something went wrong!");
+      },
+    });
+  }
+
+  const signInGoogle = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+    }, {
+      onSuccess: () => {
+        router.push("/");
+      },
+      onError: () => {
+        toast.error("Something went wrong!");
+      },
+    });
+  }
+
   const onSubmit = async (values: LoginFormValues) => {
     await authClient.signIn.email(
       {
@@ -90,6 +116,7 @@ export function LoginForm() {
             <div className="grid gap-3">
               <Field className="flex flex-col gap-4">
                 <Button
+                  onClick={signInGithub}
                   type="button"
                   variant="outline"
                   className="w-full"
@@ -99,6 +126,7 @@ export function LoginForm() {
                   Continue with Github
                 </Button>
                 <Button
+                  onClick={signInGoogle}
                   type="button"
                   variant="outline"
                   className="w-full"
