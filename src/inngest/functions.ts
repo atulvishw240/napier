@@ -10,7 +10,7 @@ import { getPublisher } from "@/features/executions/lib/publisher-registry";
 export const executeWorkflow = inngest.createFunction(
   { 
     id: "execute-workflow",
-    retries: 0, // TODO: change for production
+    retries: process.env.NODE_ENV === "production" ? 3 : 0,
     triggers: { 
       event: "workflows/execute.workflow"
     },
